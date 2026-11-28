@@ -46,6 +46,11 @@ x-medusa-env: &medusa-env
   # Telegram notices to the shop, for apps that support them
   TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
   TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+  # Rozetka Seller API, for apps that import marketplace orders
+  ROZETKA_API_TOKEN: ${ROZETKA_API_TOKEN:-}
+  ROZETKA_API_USER: ${ROZETKA_API_USER:-}
+  ROZETKA_API_PASSWORD: ${ROZETKA_API_PASSWORD:-}
+  ROZETKA_ORDERS_FROM: ${ROZETKA_ORDERS_FROM:-}
 
 services:
 
