@@ -1,7 +1,7 @@
 # One image, two roles: MEDUSA_WORKER_MODE selects server or worker at runtime.
 # Build from the repo root: docker build -f apps/backend/Dockerfile .
 
-FROM node:24.22-alpine AS build
+FROM node:24.23-alpine AS build
 ENV CI=true MEDUSA_DISABLE_TELEMETRY=true
 RUN corepack enable && corepack prepare pnpm@10.11.1 --activate
 WORKDIR /repo
@@ -24,7 +24,7 @@ RUN mkdir -p /prod/apps/backend /prod/apps/storefront \
  && cd /prod \
  && pnpm install --frozen-lockfile --prod --filter @medusa-deploy/backend...
 
-FROM node:24.22-alpine AS runner
+FROM node:24.23-alpine AS runner
 ENV NODE_ENV=production MEDUSA_DISABLE_TELEMETRY=true PORT=9000
 WORKDIR /app/apps/backend
 

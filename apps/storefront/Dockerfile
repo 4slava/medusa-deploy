@@ -2,7 +2,7 @@
 # environment and needs the publishable key created by the first migration.
 # Build from the repo root: docker build -f apps/storefront/Dockerfile .
 
-FROM node:24.22-alpine AS build
+FROM node:24.23-alpine AS build
 ENV CI=true NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable && corepack prepare pnpm@10.11.1 --activate
 WORKDIR /repo
@@ -21,7 +21,7 @@ ARG NEXT_PUBLIC_DEFAULT_REGION=dk
 ARG NEXT_PUBLIC_STRIPE_KEY
 RUN pnpm --filter @medusa-deploy/storefront build
 
-FROM node:24.22-alpine AS runner
+FROM node:24.23-alpine AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8000 HOSTNAME=0.0.0.0
 WORKDIR /app
 

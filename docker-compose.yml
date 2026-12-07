@@ -55,7 +55,7 @@ x-medusa-env: &medusa-env
 services:
 
   postgres:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-medusa}
@@ -211,7 +211,7 @@ services:
           memory: 384M
 
   nginx:
-    image: nginx:1.30.6-alpine
+    image: nginx:1.30.8-alpine
     restart: unless-stopped
     # Reloads periodically so renewed certificates are picked up
     command:
