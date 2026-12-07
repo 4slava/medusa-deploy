@@ -68,6 +68,14 @@ server {
         proxy_pass $medusa;
     }
 
+    # Customer login, registration and password reset are for the storefront,
+    # which calls them server-side over the internal network and so never
+    # through here. Closing them publicly stops bots from skipping whatever
+    # checks the storefront's own forms make. Admin auth (/auth/user/) stays.
+    location ^~ /auth/customer/ {
+        return 404;
+    }
+
     # Every auth route (login, register, password reset, session): slow enough
     # to blunt password guessing and reset-email floods
     location ^~ /auth/ {

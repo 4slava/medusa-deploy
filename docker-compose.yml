@@ -195,6 +195,9 @@ services:
       MEDUSA_BACKEND_URL: https://api.${DOMAIN}
       STOREFRONT_URL: https://${DOMAIN}
       MEDUSA_PUBLISHABLE_KEY: ${PUBLISHABLE_KEY:-}
+      # Optional: Cloudflare Turnstile on the account forms, for storefronts that support it
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       NODE_OPTIONS: --max-old-space-size=256
     depends_on:
       medusa-server: { condition: service_healthy }
