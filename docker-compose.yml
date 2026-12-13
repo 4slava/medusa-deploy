@@ -198,6 +198,9 @@ services:
       # Optional: Cloudflare Turnstile on the account forms, for storefronts that support it
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      # Optional: the shop's Telegram chat, for storefronts that post notices there
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
       NODE_OPTIONS: --max-old-space-size=256
     depends_on:
       medusa-server: { condition: service_healthy }
